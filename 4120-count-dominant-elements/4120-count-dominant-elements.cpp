@@ -5,7 +5,7 @@ public:
         int n=nums.size();
         if(n==1) return 1;
         for(int i=1;i<n-1;i++){
-            if(nums[i]>=(nums[i-1]+nums[i+1])/2.0){
+            if(2*nums[i]>=(nums[i-1]+nums[i+1])){
                 count++;
             }
         }
