@@ -8,20 +8,46 @@
  *     ListNode(int x, ListNode *next) : val(x), next(next) {}
  * };
  */
+
+// class Solution {
+// public:
+//     ListNode* removeNthFromEnd(ListNode* head, int n) {
+//         ListNode* slow=head;
+//         ListNode* fast=head;
+
+//         while(n--) fast=fast->next;
+//         if(!fast) return head->next;
+
+//         while(fast->next){
+//             slow=slow->next;
+//             fast=fast->next;
+//         }
+//         slow->next=slow->next->next;
+//         return head;
+//     }
+// };
+
 class Solution {
 public:
     ListNode* removeNthFromEnd(ListNode* head, int n) {
-        ListNode* slow=head;
-        ListNode* fast=head;
+        ListNode dummy(0, head);
+        ListNode* fast = &dummy;
+        ListNode* slow = &dummy;
 
-        while(n--) fast=fast->next;
-        if(!fast) return head->next;
-
-        while(fast->next){
-            slow=slow->next;
-            fast=fast->next;
+        while (fast->next != nullptr) {
+            fast = fast->next;
+            if (n > 0) {
+                n--;
+            } 
+            else {
+                slow = slow->next;
+            }
         }
-        slow->next=slow->next->next;
-        return head;
+
+        ListNode* toDelete = slow->next;
+        slow->next = slow->next->next;
+        delete toDelete;
+
+        return dummy.next;
     }
 };
